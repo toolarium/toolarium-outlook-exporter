@@ -17,7 +17,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with Foobar. If not, see <http://www.gnu.org/licenses/>.
+# along with toolarium-outlook-exporter. If not, see <http://www.gnu.org/licenses/>.
 #
 ###############################################################################
 
@@ -27,8 +27,7 @@
 ###############################################################################
 $LINE="----------------------------------------------------------------------------------------"
 $caseSensitive = $true  # Set to $false for case-insensitive filtering
-#$msFormatStr = "MM/dd/yyyy"
-$msFormatStr = "dd/MM/yyyy"
+$msFormatStr = "MM/dd/yyyy"
 $userFormatStr = "dd/MM/yyyy"
 $dataPathName = "data"
 $configPathName = "config"
@@ -397,6 +396,7 @@ if ($args.count -gt 0) {
 				Exit 1
 			}
 		} else {
+			$inputDate = $args[0]
 			try {
 		        $result=Get-Date $inputDate
 			} catch {
@@ -404,7 +404,7 @@ if ($args.count -gt 0) {
 				Exit 1
 			}
 		}
-		
+
 		$result=Get-Date $inputDate
    		$startDate=$result
     	$endDate=$result
@@ -483,16 +483,27 @@ try {
 	$appointments = @()
 	foreach ($item in $items) {
 		if ($item -is [Microsoft.Office.Interop.Outlook.AppointmentItem] -and -not $item.AllDayEvent) {
-			# Skip if subject matches any filter word (case-insensitive)
+			# Skip if subject contains any filter word
 			$subjectToCheck = if ($caseSensitive) { $item.Subject } else { $item.Subject.ToLower() }
-			if ($calendarSubjectFilter -contains $subjectToCheck) {
-				continue
+			$shouldSkip = $false
+			foreach ($filterWord in $calendarSubjectFilter) {
+				if ($subjectToCheck -and $subjectToCheck.Contains($filterWord)) {
+					$shouldSkip = $true
+					break
+				}
 			}
-			# Skip if subject matches any filter word (case-insensitive)
+			if ($shouldSkip) { continue }
+
+			# Skip if attendees contains any filter word
 			$attendeesToCheck = if ($caseSensitive) { $item.RequiredAttendees } else { $item.RequiredAttendees.ToLower() }
-			if ($calendarAttendeeFilter -contains $attendeesToCheck) {
-				continue
+			$shouldSkip = $false
+			foreach ($filterWord in $calendarAttendeeFilter) {
+				if ($attendeesToCheck -and $attendeesToCheck.Contains($filterWord)) {
+					$shouldSkip = $true
+					break
+				}
 			}
+			if ($shouldSkip) { continue }
 			
 			$itemDate = Get-Date "$($item.Start)"
 		#	if (($firstDayOfMonth -ge $itemDate) -or ($itemDate -ge $lastDayoOfMonth)) {

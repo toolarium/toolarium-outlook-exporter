@@ -19,7 +19,7 @@
 :: GNU General Public License for more details.
 ::
 :: You should have received a copy of the GNU General Public License
-:: along with Foobar. If not, see <http://www.gnu.org/licenses/>.
+:: along with toolarium-outlook-exporter. If not, see <http://www.gnu.org/licenses/>.
 ::
 :::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
 
@@ -35,7 +35,7 @@ set "CURRENT_PATH=%PWD%"
 :::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
 :CHECK_PARAMETER
 :::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
-if %0X==X goto CHECK_POWERSHELL_ACCESS
+if .%1==. goto CHECK_POWERSHELL_ACCESS
 if .%1==.-h goto HELP
 if .%1==.--help goto HELP
 if .%1==.--verbose set CB_VERBOSE=true & shift & goto :CHECK_PARAMETER
@@ -111,7 +111,7 @@ goto :eof
 :MAIN
 :::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
 echo %CB_LINE%
-echo    Outlook Exporter, v1.0
+echo    Outlook Exporter, v1.1
 echo %CB_LINE%
 if .%CB_VERBOSE% == .true echo %CB_LINEHEADER%Execution Policy is: %ExecPolicy%
 

@@ -1,6 +1,6 @@
 ###############################################################################
 #
-# mail-exportter.ps1
+# mail-exporter.ps1
 #
 # Copyright by toolarium, all rights reserved.
 #
@@ -17,7 +17,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with Foobar. If not, see <http://www.gnu.org/licenses/>.
+# along with toolarium-outlook-exporter. If not, see <http://www.gnu.org/licenses/>.
 #
 ###############################################################################
 
@@ -26,7 +26,7 @@
 # Settings
 ###############################################################################
 $LINE="----------------------------------------------------------------------------------------"
-$msFormatStr="dd/MM/yyyy"
+$msFormatStr="MM/dd/yyyy"
 $userFormatStr="dd/MM/yyyy"
 $dataPathName = "data"
 $configPathName = "config"
@@ -470,6 +470,7 @@ if ($args.count -gt 0) {
 				Exit 1
 			}
 		} else {
+			$inputDate = $args[0]
 			try {
 		        $result=Get-Date $inputDate
 			} catch {
@@ -477,7 +478,7 @@ if ($args.count -gt 0) {
 				Exit 1
 			}
 		}
-		
+
 		$result=Get-Date $inputDate
    		$startDate=$result
     	$endDate=$result
