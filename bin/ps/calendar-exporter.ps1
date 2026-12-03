@@ -28,6 +28,7 @@
 $LINE="----------------------------------------------------------------------------------------"
 $caseSensitive = $true  # Set to $false for case-insensitive filtering
 $msFormatStr = "MM/dd/yyyy"
+#$msFormatStr = "dd/MM/yyyy"
 $userFormatStr = "dd/MM/yyyy"
 $dataPathName = "data"
 $configPathName = "config"
@@ -42,7 +43,8 @@ function Get-FilterWords {
     )
 
     if (Test-Path -Path $RelativePath) {
-        $result = Get-Content -Path $RelativePath
+        # Trim and drop blank lines: an empty filter word would match every entry (String.Contains(""))
+        $result = @(Get-Content -Path $RelativePath | ForEach-Object { $_.Trim() } | Where-Object { $_ -ne "" })
         Write-Host "   - Loaded filter file:" $RelativePath
         return $result
     } else {

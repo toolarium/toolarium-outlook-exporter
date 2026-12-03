@@ -111,7 +111,7 @@ goto :eof
 :MAIN
 :::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
 echo %CB_LINE%
-echo    Outlook Exporter, v1.1
+echo    Outlook Exporter, v1.2
 echo %CB_LINE%
 if .%CB_VERBOSE% == .true echo %CB_LINEHEADER%Execution Policy is: %ExecPolicy%
 
